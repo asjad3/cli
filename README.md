@@ -1,14 +1,23 @@
+<div align="center">
+
 # ImagineArt CLI: AI image, video and music generation from your terminal
 
-[![release](https://img.shields.io/github/v/release/imagine-art/cli?style=flat-square)](https://github.com/imagine-art/cli/releases)
-[![npm](https://img.shields.io/npm/v/@imagineartofficial/mcp?style=flat-square)](https://www.npmjs.com/package/@imagineartofficial/mcp)
-[![license](https://img.shields.io/github/license/imagine-art/cli?style=flat-square)](./LICENSE)
+<img src="./assets/demo.gif" width="100%" alt="The ImagineArt CLI turning a prompt into an image: imagine image queues the render, shows progress, saves the PNG and prints its path">
 
-The official **ImagineArt CLI**: an AI image generator, text-to-video and text-to-music tool for your terminal: make images, videos, music, ad creatives and fashion shoots with [ImagineArt](https://www.imagine.art/?ref=github-cli) without leaving your shell. One command also connects the [ImagineArt MCP server](https://www.imagine.art/mcp?ref=github-cli) to Claude Code, Cursor, Codex and every other MCP client.
+</div>
 
-⭐ If this is useful, give the repo a star.
+<p align="center"><b>Generate images in Claude Code:</b> run <code>npx imagineart install claude-code</code>, type <code>/mcp</code> in Claude Code and sign in to ImagineArt, then ask Claude for an image.</p>
 
-![The ImagineArt CLI turning a prompt into an image: imagine image queues the render, shows progress, saves the PNG and prints its path](./assets/demo.gif)
+```bash
+npx imagineart install
+npm install -g @imagineartofficial/mcp
+```
+
+<p align="center">
+  <a href="https://github.com/imagine-art/cli/releases"><img src="https://img.shields.io/github/v/release/imagine-art/cli?style=flat-square" alt="release"></a>
+  <a href="https://www.npmjs.com/package/@imagineartofficial/mcp"><img src="https://img.shields.io/npm/v/@imagineartofficial/mcp?style=flat-square" alt="npm version"></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/github/license/imagine-art/cli?style=flat-square" alt="License: MIT"></a>
+</p>
 
 ## Contents
 
@@ -25,6 +34,7 @@ The official **ImagineArt CLI**: an AI image generator, text-to-video and text-t
 - [Uninstall](#uninstall)
 - [Troubleshooting](#troubleshooting)
 - [Same prompt, 4 models](#same-prompt-4-models)
+- [Use it in your app](#use-it-in-your-app)
 - [Related projects](#related-projects)
 - [License](#license)
 
@@ -58,7 +68,7 @@ Installs the same three commands from the [ImagineArt Homebrew tap](https://gith
 npx @imagineartofficial/mcp install
 ```
 
-Adds the MCP server to every AI app it finds, without installing the CLI globally.
+Adds the MCP server to every AI app it finds, without installing the CLI globally. `npx imagineart install` is a shorter name for the same command.
 
 ### macOS / Linux: install script
 
@@ -78,7 +88,7 @@ imagine image "a red bicycle on a beach at dawn"
 
 `imagine login` opens your browser to sign in to ImagineArt (no account yet? [sign up free](https://www.imagine.art/?ref=github-cli)). The image downloads to the current folder and its path is printed.
 
-**Cost:** renders use the credits on your ImagineArt account; see [plans and credits](https://www.imagine.art/pricing). `imagine status` shows your balance, and `--dry-run` on `ad` and `fashion` shows the call without spending anything.
+**Cost:** renders use the credits on your ImagineArt account; see [plans and credits](https://www.imagine.art/pricing?ref=github-cli). `imagine status` shows your balance, and `--dry-run` on `ad` and `fashion` shows the call without spending anything.
 
 To use ImagineArt inside your AI apps as well:
 
@@ -175,8 +185,8 @@ imagine video "a paper boat drifting down a gutter in the rain" --model veo-3.1 
 | OpenAI Codex CLI | bridge | `codex mcp add`, or `~/.codex/config.toml` |
 | VS Code | remote | user `mcp.json` |
 | Gemini CLI | remote | `gemini mcp add`, or `~/.gemini/settings.json` |
-| Hermes Agent | remote | `~/.hermes/config.yaml` |
-| OpenClaw | remote | `openclaw mcp add`, or `~/.openclaw/openclaw.json` |
+| Hermes Agent | bridge | `~/.hermes/config.yaml` |
+| OpenClaw | bridge | `openclaw mcp add`, or `~/.openclaw/openclaw.json` |
 | Grok Build | remote | `grok mcp add`, or `~/.grok/config.toml` |
 | Claude Desktop | manual (Settings → Connectors), `--bridge` optional | `claude_desktop_config.json` only with `--bridge` |
 | Cline | bridge | `cline_mcp_settings.json` |
@@ -184,6 +194,14 @@ imagine video "a paper boat drifting down a gutter in the rain" --model veo-3.1 
 - **Remote:** the app gets the server URL and handles sign-in itself.
 - **Bridge:** the app runs `imagine-mcp serve`, a local process that holds your sign-in and forwards to the server. Force it for any app with `--bridge`.
 - **Manual:** the app only accepts remote servers through its own settings, so `install` prints the steps.
+
+By hand, for Claude Code:
+
+```bash
+claude mcp add --transport http --scope user ImagineArt https://mcp.imagine.art
+```
+
+For Cursor, add `"ImagineArt": { "url": "https://mcp.imagine.art" }` under `mcpServers` in `~/.cursor/mcp.json`.
 
 Where an app has its own `mcp add` command, `install` uses it. Pass `--file` to edit the config file directly. `imagine uninstall` removes the server again.
 
@@ -279,10 +297,27 @@ One start frame and one prompt, 5 seconds on each of four video models, all with
 | Seedance 2.5 | [imagine-art/seedance-2.5-api](https://github.com/imagine-art/seedance-2.5-api) |
 | MiniMax H3 | [imagine-art/minimax-h3-api](https://github.com/imagine-art/minimax-h3-api) |
 
+## Use it in your app
+
+To call ImagineArt from your own app or server, use the [JavaScript SDK](https://github.com/imagine-art/imagine-js) with an API key from the [ImagineArt platform](https://platform.imagine.art/?ref=github-cli):
+
+```bash
+npm i @imagineartofficial/sdk
+```
+
+```ts
+import { Imagine } from "@imagineartofficial/sdk";
+const imagine = new Imagine(); // reads IMAGINE_API_KEY
+const { images } = await imagine.image.generate({ model: "z-image-turbo", input: { prompt: "a red bicycle on a beach at dawn" } });
+```
+
 ## Related projects
 
-- [ImagineArt MCP](https://www.imagine.art/mcp?ref=github-cli): connect ImagineArt to any AI app
-- [@imagineartofficial/mcp on npm](https://www.npmjs.com/package/@imagineartofficial/mcp): the package this repo documents
+- [ImagineArt Skills](https://github.com/imagine-art/skills): skills that teach Claude Code, Cursor and Codex to plan and make images, video, ads and sound with ImagineArt.
+- [ImagineArt JavaScript SDK](https://github.com/imagine-art/imagine-js): `npm i @imagineartofficial/sdk` calls the ImagineArt API from your own app or server.
+- [ImagineArt MCP](https://www.imagine.art/mcp?ref=github-cli): connect ImagineArt to any AI app.
+
+If this is useful, a star helps us a lot ⭐
 
 ## License
 
