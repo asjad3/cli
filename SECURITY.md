@@ -19,6 +19,7 @@ npm install -g @imagineartofficial/mcp@latest
 ## How the CLI handles your sign-in
 
 - `imagine login` signs in through your browser. The CLI never sees your password.
-- Tokens are stored in `~/.imagine-mcp/credentials.json` (or under `IMAGINE_MCP_HOME`), with owner-only file permissions.
+- Tokens are stored in `~/.imagine-mcp/credentials.json` (or under `IMAGINE_MCP_HOME`), with owner-only file permissions on macOS and Linux. On Windows the file is not restricted beyond your user folder's defaults.
 - `IMAGINE_MCP_TOKEN` is read from the environment and never written to disk.
 - `imagine logout` deletes the stored tokens.
+- Apps set up in bridge mode run `npx -y @imagineartofficial/mcp@latest serve`. That process reads your stored tokens and is downloaded fresh from npm, unpinned, each time the app starts.
