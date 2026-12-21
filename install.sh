@@ -38,7 +38,7 @@ main() {
   fi
 
   echo "Installing $PKG ..."
-  if ! npm install -g "$PKG"; then
+  if ! npm install -g --no-fund --no-audit "$PKG"; then
     echo "" >&2
     echo "npm could not install globally. If you saw a permissions error, either:" >&2
     echo "  sudo npm install -g $PKG" >&2
